@@ -77,8 +77,7 @@ const Publications = () => {
           <div className="space-y-4">
             {scientificArticles.map((article) => (
               <div key={article.title} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                <p className="text-gray-700 mb-1">{article.authors} ({article.year}).</p>
-                <h3 className="font-bold text-xl text-primary mb-2">{article.title}.</h3>
+                <h3 className="font-bold text-xl text-primary mb-2">{article.title}</h3>
                 <p className="text-gray-600">
                   <span className="font-medium italic">{article.journal}</span>
                 </p>
