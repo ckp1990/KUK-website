@@ -64,31 +64,35 @@ export default function TestimonialCarousel({ testimonials }: TestimonialCarouse
   const visibleTestimonials = getVisibleTestimonials();
 
   return (
-    <div className="relative group">
+    <div className="relative group px-10 md:px-14">
       {/* Navigation Buttons */}
       <button
+        type="button"
         onClick={prevSlide}
-        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 z-10 bg-white hover:bg-gray-100 text-gray-800 p-2 rounded-full shadow-md border border-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
+        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 text-gray-800 p-2 rounded-full shadow-md border border-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
         aria-label="Previous testimonial"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
 
       <button
+        type="button"
         onClick={nextSlide}
-        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 z-10 bg-white hover:bg-gray-100 text-gray-800 p-2 rounded-full shadow-md border border-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
+        className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 text-gray-800 p-2 rounded-full shadow-md border border-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
         aria-label="Next testimonial"
       >
         <ChevronRight className="w-6 h-6" />
       </button>
 
       {/* Carousel Content */}
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {visibleTestimonials.map((t, index) => (
-          // We use index as key here because the items are transient in the view.
-          // Ideally use t.id if available, but (currentIndex + index) ensures uniqueness for animation keys if we added animation.
-          // For simple switching, index is sufficient, though t.name + index is safer if names are unique.
-          <div key={`${t.name}-${index}`} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center transition-all duration-300">
+          <div
+            key={`${t.name}-${index}`}
+            className={`bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center transition-all duration-300 ${
+              index > 0 ? "hidden md:block" : ""
+            }`}
+          >
             <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden relative">
               <Image
                 src={t.image}
@@ -104,21 +108,6 @@ export default function TestimonialCarousel({ testimonials }: TestimonialCarouse
           </div>
         ))}
       </div>
-
-      {/* Mobile Indicator / Note: On mobile this grid typically stacks.
-          The current grid md:grid-cols-3 means on mobile it's 1 col.
-          So on mobile, we show 3 items stacked vertically.
-          If we want to show 1 item on mobile and scroll, we'd need to adjust the Logic.
-
-          User asked for "grid md:grid-cols-3".
-          Let's stick to the requested "3 at a time" which usually implies the desktop view.
-          On mobile, the existing behavior (stacking 3 vertical) might be overwhelming if we loop through ALL of them.
-          However, the prompt implies the desktop "rolling effect".
-
-          If we want a true carousel on mobile (1 item visible), we'd need responsive JS logic to slice 1 item instead of 3.
-          For now, I'll keep the logic simple: it shows 3 items. On desktop they are side-by-side. On mobile they are stacked.
-          The arrow buttons will rotate the set of 3.
-       */}
     </div>
   );
 }

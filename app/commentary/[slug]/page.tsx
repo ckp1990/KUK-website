@@ -25,9 +25,18 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <header className="mb-8">
           <h1 className="text-4xl font-bold mb-4 text-primary">{post.title}</h1>
           <div className="flex items-center text-gray-500 mb-6 space-x-4">
-            <span>{new Date(post.date).toLocaleDateString("en-US", { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            <span>•</span>
-            <span className="font-medium">{post.author}</span>
+            {post.date && (
+              <span>
+                {new Date(post.date).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                  timeZone: "UTC",
+                })}
+              </span>
+            )}
+            {post.date && post.author && <span>•</span>}
+            {post.author && <span className="font-medium">{post.author}</span>}
           </div>
         </header>
         <div

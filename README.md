@@ -1,6 +1,6 @@
 # Wildlife Science Portfolio Website
 
-A professional portfolio website for wildlife scientists, built with Next.js 14, TypeScript, and Tailwind CSS.
+A professional portfolio website for wildlife scientists, built with Next.js 16, TypeScript, and Tailwind CSS v4.
 Modeled after [Wildlife Science Demo](https://webxdemo.wixstudio.com/wildlifescience).
 
 ## Features
@@ -57,11 +57,11 @@ To run this project locally on your machine, follow these steps:
 
 ### Building for Production
 
-To create a production build:
+To create a static production build in `out/` and preview it locally:
 
 ```bash
 npm run build
-npm start
+npm run preview
 ```
 
 ## Deploy to GitHub Pages

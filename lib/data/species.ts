@@ -5,6 +5,16 @@ export interface Species {
   image: string;
 }
 
+interface CloudinarySearchResource {
+  display_name?: string;
+  public_id: string;
+  secure_url: string;
+}
+
+interface CloudinarySearchResponse {
+  resources?: CloudinarySearchResource[];
+}
+
 // Ensure Cloudinary is configured with environment variables
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -45,25 +55,26 @@ export const getSpecies = async (): Promise<Species[]> => {
       .max_results(50)
       .execute();
 
-    const result = await Promise.race([searchPromise, timeoutPromise]).finally(() => {
-        clearTimeout(timeoutId);
-    }) as any;
+    const result = (await Promise.race([searchPromise, timeoutPromise]).finally(() => {
+      clearTimeout(timeoutId);
+    })) as CloudinarySearchResponse;
 
     if (!result || !result.resources || result.resources.length === 0) {
       console.warn("No images found in Cloudinary folder 'species_of_interest' or request failed.");
       return getDefaultSpecies();
     }
 
-    const speciesList: Species[] = result.resources.map((resource: { display_name?: string; public_id: string; secure_url: string }) => {
+    const speciesList: Species[] = result.resources.map((resource: CloudinarySearchResource) => {
       // Use display_name (e.g. "Tiger.png" or "Tiger") or fallback to public_id
       const rawName = resource.display_name
         ? resource.display_name.replace(/\.[^/.]+$/, "") // Remove file extension like .png or .jpg
         : resource.public_id.split("/").pop() || "Unknown"; // Get last part of public_id
 
-      // Format the name: "snow_leopard" -> "Snow Leopard", "Tiger" -> "Tiger"
+      // Format the name: "1_-_snow_leopard" -> "Snow Leopard", "Tiger" -> "Tiger"
       const formattedName = rawName
-        .replace(/^[0-9]+[-_]?/, "") // Remove leading numbers and dashes (e.g., "1-_Tiger" -> "Tiger")
+        .replace(/^[0-9_-]+/, "") // Remove leading numbers, dashes, and underscores
         .split(/[_-]/) // split by underscore or dash
+        .filter(Boolean)
         .map(
           (word: string) =>
             word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()

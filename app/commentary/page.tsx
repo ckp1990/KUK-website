@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "Commentary | Ullas Karanth",
+  description: "Articles and commentary on wildlife conservation and ecology.",
+};
 
 export default function Commentary() {
   const allPosts = getAllPosts(["title", "date", "slug", "excerpt", "author"]);
@@ -17,9 +23,18 @@ export default function Commentary() {
               </Link>
             </h2>
             <div className="text-sm text-gray-500 mb-4 flex items-center space-x-4">
-              <span>{new Date(post.date).toLocaleDateString("en-US", { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-              <span>•</span>
-              <span>{post.author}</span>
+              {post.date && (
+                <span>
+                  {new Date(post.date).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </span>
+              )}
+              {post.date && post.author && <span>•</span>}
+              {post.author && <span>{post.author}</span>}
             </div>
             <p className="text-gray-700 leading-relaxed mb-4">
               {post.excerpt}

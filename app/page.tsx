@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
+import NewsletterForm from "@/components/NewsletterForm";
 import { getSpecies } from "@/lib/data/species";
 import { testimonials, institutions } from "@/lib/data/home";
 import bannerImage from "../public/KUK_Banner.jpg";
@@ -10,9 +11,12 @@ export default async function Home() {
   const speciesList = await getSpecies();
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-16 pb-16">
       {/* Hero Section */}
       <section className="relative w-full">
+        <h1 className="sr-only">
+          Dr. K. Ullas Karanth — Wildlife Science and Tiger Conservation
+        </h1>
         <Image
           src={bannerImage}
           alt="Dr. K. Ullas Karanth Banner"
@@ -56,7 +60,7 @@ export default async function Home() {
           <h2 className="text-3xl font-bold mb-10 text-center text-primary">Species of Interest</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {speciesList?.map((s) => (
-              <div key={s.name} className="relative group overflow-hidden rounded-lg shadow-md cursor-pointer">
+              <div key={s.image} className="relative group overflow-hidden rounded-lg shadow-md">
                 <div className="relative h-[300px] w-full">
                     <Image
                         src={s.image}
@@ -66,8 +70,8 @@ export default async function Home() {
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                 </div>
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all flex items-center justify-center">
-                  <span className="text-white font-bold text-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent md:from-transparent md:bg-black/0 md:group-hover:bg-black/35 transition-all flex items-end md:items-center justify-center pb-4 md:pb-0">
+                  <span className="text-white font-bold text-xl opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                     {s.name}
                   </span>
                 </div>
@@ -101,20 +105,7 @@ export default async function Home() {
       <section className="container mx-auto px-4 text-center max-w-2xl">
         <h2 className="text-3xl font-bold mb-4 text-primary">Keep In Touch</h2>
         <p className="text-gray-600 mb-8">Stay updated with our news and activities.</p>
-        <form className="flex flex-col sm:flex-row gap-4">
-          <input
-            type="email"
-            placeholder="Enter your email"
-            aria-label="Email address"
-            className="flex-grow px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
-          />
-          <button
-            type="submit"
-            className="bg-secondary text-white px-8 py-3 rounded-md font-semibold hover:bg-yellow-600 transition-colors"
-          >
-            Sign Up
-          </button>
-        </form>
+        <NewsletterForm />
       </section>
     </div>
   );

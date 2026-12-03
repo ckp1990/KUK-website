@@ -37,11 +37,11 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-8 pt-8 text-sm text-gray-400 relative flex flex-col items-center md:block">
-          <div className="md:absolute md:left-0 md:top-8 mb-2 md:mb-0">
-             Design by <a href="https://github.com/ckp1990" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">@chandanpandey</a>
+        <div className="border-t border-gray-700 mt-8 pt-8 text-sm text-gray-400 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+          <div>
+            Design by <a href="https://github.com/ckp1990" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">@chandanpandey</a>
           </div>
-          <p className="text-center">&copy; {currentYear} Ullas Karanth. All rights reserved.</p>
+          <p>&copy; {currentYear} Ullas Karanth. All rights reserved.</p>
         </div>
       </div>
     </footer>

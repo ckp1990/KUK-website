@@ -1,7 +1,7 @@
 import { test, mock, beforeEach } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { getPostBySlug, getPostSlugs, markdownToHtml } from './blog.ts';
+import { clearPostCache, getPostBySlug, getPostSlugs, markdownToHtml } from './blog.ts';
 
 test('markdownToHtml', async (t) => {
   await t.test('converts markdown to html', async () => {
@@ -79,9 +79,9 @@ test('getPostSlugs', async (t) => {
     existsSyncMock.mock.restore();
   });
 
-  await t.test('returns list of files if directory exists', () => {
+  await t.test('returns list of markdown files only if directory exists', () => {
     const existsSyncMock = mock.method(fs, 'existsSync', () => true);
-    const readdirSyncMock = mock.method(fs, 'readdirSync', () => ['post1.md', 'post2.md']);
+    const readdirSyncMock = mock.method(fs, 'readdirSync', () => ['post1.md', '.DS_Store', 'notes.txt', 'post2.md']);
 
     const result = getPostSlugs();
     assert.deepStrictEqual(result, ['post1.md', 'post2.md']);

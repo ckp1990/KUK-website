@@ -9,7 +9,17 @@ import rehypeStringify from "rehype-stringify";
 const postsDirectory = path.join(process.cwd(), "content/blog");
 
 // Module-level cache for parsed posts
-const postCache: Record<string, { data: { [key: string]: any }; content: string }> = {};
+const postCache: Record<string, { data: Record<string, unknown>; content: string }> = {};
+
+export interface PostItem {
+  slug?: string;
+  content?: string;
+  title?: string;
+  date?: string;
+  excerpt?: string;
+  author?: string;
+  [key: string]: string | undefined;
+}
 
 /**
  * Clears the post cache. Primarily used for testing.
@@ -25,24 +35,26 @@ export function getPostSlugs() {
     if (!fs.existsSync(postsDirectory)) {
       return [];
     }
-    return fs.readdirSync(postsDirectory);
+    return fs.readdirSync(postsDirectory).filter((file) => file.endsWith(".md"));
   } catch (error) {
     console.error("Error reading post slugs:", error);
     return [];
   }
 }
 
-export function getPostBySlug(slug: string, fields: string[] = []) {
+export function getPostBySlug(slug: string, fields: string[] = []): PostItem {
   const realSlug = slug.replace(/\.md$/, "");
+  const resolvedDir = path.resolve(postsDirectory);
   const fullPath = path.resolve(postsDirectory, `${realSlug}.md`);
 
   try {
-    // Security check: ensure the resolved path is within the postsDirectory
-    if (!fullPath.startsWith(path.resolve(postsDirectory)) || !fs.existsSync(fullPath)) {
+    // Security check: ensure the resolved path is strictly within the postsDirectory
+    if (!fullPath.startsWith(resolvedDir + path.sep) || !fs.existsSync(fullPath)) {
       return {};
     }
 
-    let data, content;
+    let data: Record<string, unknown>;
+    let content: string;
     if (postCache[realSlug]) {
       ({ data, content } = postCache[realSlug]);
     } else {
@@ -53,11 +65,7 @@ export function getPostBySlug(slug: string, fields: string[] = []) {
       postCache[realSlug] = { data, content };
     }
 
-    type Items = {
-      [key: string]: any;
-    };
-
-    const items: Items = {};
+    const items: PostItem = {};
 
     // Ensure only the minimal needed data is exposed
     fields.forEach((field) => {
@@ -69,7 +77,14 @@ export function getPostBySlug(slug: string, fields: string[] = []) {
       }
 
       if (typeof data[field] !== "undefined") {
-        items[field] = data[field];
+        const value = data[field];
+        if (value instanceof Date) {
+          items[field] = value.toISOString().slice(0, 10);
+        } else if (typeof value === "string") {
+          items[field] = value;
+        } else if (value !== null) {
+          items[field] = String(value);
+        }
       }
     });
 
@@ -80,13 +95,16 @@ export function getPostBySlug(slug: string, fields: string[] = []) {
   }
 }
 
-export function getAllPosts(fields: string[] = []) {
+export function getAllPosts(fields: string[] = []): PostItem[] {
   const slugs = getPostSlugs();
   const posts = slugs
     .map((slug) => getPostBySlug(slug, [...fields, "date"]))
-    .filter(post => post && post.date) // ensure post and date exist before sorting
+    .filter((post) => Boolean(post && post.date)) // ensure post and date exist before sorting
     // sort posts by date in descending order
-    .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
+    .sort(
+      (post1, post2) =>
+        new Date(post2.date ?? 0).getTime() - new Date(post1.date ?? 0).getTime()
+    );
   return posts;
 }
 

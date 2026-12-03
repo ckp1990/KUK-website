@@ -67,19 +67,12 @@ function processFiles(filesToProcess, mapping) {
     // like "gallery/photo1.jpg" before running this), replace it with the Cloudinary URL.
 
     for (const [localPath, cloudinaryUrl] of Object.entries(mapping)) {
-      // Look for the exact local path string in quotes
-      const regex1 = new RegExp(`["'\`]${localPath}["'\`]`, 'g');
+      // Escape special regex characters in the local path and match exact quoted path
+      const escapedPath = localPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex1 = new RegExp(`["'\`]${escapedPath}["'\`]`, 'g');
       if (regex1.test(fileContent)) {
         fileContent = fileContent.replace(regex1, `"${cloudinaryUrl}"`);
         hasChanges = true;
-      }
-
-      // Also look for a specific replace token if they use placehold.co
-      // e.g., https://placehold.co/300x300?text=REPLACE:species/tiger.jpg
-      const replaceToken = `REPLACE:${localPath}`;
-      if (fileContent.includes(replaceToken)) {
-         // This is trickier to regex safely without knowing the exact URL structure,
-         // so we replace the whole line or segment if possible, or just advise the user.
       }
     }
 

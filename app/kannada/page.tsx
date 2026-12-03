@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "ಕನ್ನಡ ಪುಟ (Kannada Page) | Ullas Karanth",
+  description: "Information in Kannada about Dr. K. Ullas Karanth and his wildlife conservation work.",
+};
+
 export default function KannadaPage() {
   return (
     <div className="container mx-auto px-4 py-8">

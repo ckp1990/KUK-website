@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import aboutImage from "../../public/ullas-karanth-sandesh-kadur.jpg";
+
+export const metadata: Metadata = {
+  title: "About Me | Ullas Karanth",
+  description: "Biography and career highlights of wildlife biologist Dr. K. Ullas Karanth.",
+};
 
 export default function About() {
   return (
@@ -34,9 +41,10 @@ export default function About() {
           <div className="sticky top-24">
             <div className="relative h-[500px] w-full bg-gray-200 rounded-lg overflow-hidden shadow-lg mb-6">
               <Image
-                src="/ullas-karanth-sandesh-kadur.jpg"
+                src={aboutImage}
                 alt="Dr. K. Ullas Karanth"
                 fill
+                placeholder="blur"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 33vw"
                 className="object-cover"
               />
