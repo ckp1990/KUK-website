@@ -79,7 +79,7 @@ const Publications = () => {
               <div key={article.title} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                 <h3 className="font-bold text-xl text-primary mb-2">{article.title}</h3>
                 <p className="text-gray-600">
-                  <span className="font-medium italic">{article.journal}</span>, {article.year}
+                  <span className="font-medium italic">{article.journal}</span>
                 </p>
               </div>
             ))}
